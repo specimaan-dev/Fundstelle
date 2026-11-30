@@ -1,5 +1,6 @@
 """Kleine lokale Webseite für Fragen an die zwei hinterlegten PDFs."""
 
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -12,16 +13,18 @@ ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "static" / "index.html"
 PORT = 47211
 
-app = FastAPI(title="Fragen an zwei amtliche Texte")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    suche.ensure_index()
+    yield
+
+
+app = FastAPI(title="Fragen an zwei amtliche Texte", lifespan=lifespan)
 
 
 class Frage(BaseModel):
     frage: str
-
-
-@app.on_event("startup")
-def _startup() -> None:
-    suche.ensure_index()
 
 
 @app.get("/")
@@ -60,4 +63,4 @@ def frage(body: Frage) -> dict:
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=PORT)
+    uvicorn.run(app, host="127.0.0.1", port=PORT)

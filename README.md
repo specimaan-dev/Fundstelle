@@ -2,7 +2,7 @@
 
 Eine kleine Seite auf dem eigenen Rechner. Man stellt eine Frage. Die Seite sucht die Antwort nur in zwei amtlichen deutschen Texten und zeigt unter der Antwort die Fundstelle.
 
-![Startseite mit Hinweis, den zwei Texten und dem Fragefeld](docs/startseite.png)
+![Demo: zuerst die Frage, wer die KI-Taskforce leitet, mit Quelle, danach eine Frage, die in den Texten nicht steht](docs/demo.gif)
 
 Die zwei Texte sind:
 
